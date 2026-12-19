@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-shortest-reset-prefix:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "3082d5c8b569198f53df01cbda59d1ec76735cf2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-shortest-reset-prefix:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-shortest-reset-prefix",
+      "scope": "in_scope",
+      "statement": "A quintuple $(r,s,m,x,y)$ of nonnegative integers occurs if and only if\n\\[\n \\max(r,s)\\le m,\\qquad m\\le x,y\\le r+s,\\qquad\n m=r\\ \\Longrightarrow\\ x=m,\\qquad m=s\\ \\Longrightarrow\\ y=m.\n\\]\nEvery such quintuple occurs over a binary alphabet.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp costs for the shortest reset prefix question of Fernau and Rystsov",
+      "toolchain": null,
+      "version": 2,
+      "work": "fernau-rystsov-2026-shortest-reset-prefix"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-shortest-reset-prefix:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "3082d5c8b569198f53df01cbda59d1ec76735cf2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-shortest-reset-prefix:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-shortest-reset-prefix",
+      "scope": "in_scope",
+      "statement": "For fixed $r,s$ the largest possible excess of the better order over the\noptimum is $\\max\\{0,\\min(r,s)-1\\}$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp costs for the shortest reset prefix question of Fernau and Rystsov",
+      "toolchain": null,
+      "version": 2,
+      "work": "fernau-rystsov-2026-shortest-reset-prefix"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-shortest-reset-prefix:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "3082d5c8b569198f53df01cbda59d1ec76735cf2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-shortest-reset-prefix:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-shortest-reset-prefix",
+      "scope": "in_scope",
+      "statement": "For fixed $r,s$, every integer from $\\max(r,s)$ to $r+s$ occurs as $m$.\nFor a given pair, the lower endpoint occurs exactly when some shortest\nreset of a factor of larger threshold resets both (choose either in a tie).\nFor $r,s>0$, the upper endpoint occurs exactly when no two minimal reset\nblocks, one per factor, can overlap consistently in fewer than $r+s$\npositions. A minimal block has no proper contiguous reset subword, and\noverlap allows containment.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp costs for the shortest reset prefix question of Fernau and Rystsov",
+      "toolchain": null,
+      "version": 2,
+      "work": "fernau-rystsov-2026-shortest-reset-prefix"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-shortest-reset-prefix:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "3082d5c8b569198f53df01cbda59d1ec76735cf2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-shortest-reset-prefix:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-shortest-reset-prefix",
+      "scope": "in_scope",
+      "statement": "Every quintuple of Theorem~\\ref{main} occurs with strongly connected binary\nfactors. It also occurs with commutative, partially ordered factors over\nthree letters.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp costs for the shortest reset prefix question of Fernau and Rystsov",
+      "toolchain": null,
+      "version": 2,
+      "work": "fernau-rystsov-2026-shortest-reset-prefix"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-shortest-reset-prefix:2:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "3082d5c8b569198f53df01cbda59d1ec76735cf2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-shortest-reset-prefix:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-shortest-reset-prefix",
+      "scope": "in_scope",
+      "statement": "For finite deterministic complete Mealy machines with finite homing\nthresholds and paired outputs, the same five conditions, endpoint tests\nand sharp loss hold with homing in place of resetting. Every admissible\nquintuple occurs with reduced machines over binary inputs and outputs.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp costs for the shortest reset prefix question of Fernau and Rystsov",
+      "toolchain": null,
+      "version": 2,
+      "work": "fernau-rystsov-2026-shortest-reset-prefix"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s6",
+      "contributor": null,
+      "identity": "collected:fernau-rystsov-2026-shortest-reset-prefix:2:s6",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "3082d5c8b569198f53df01cbda59d1ec76735cf2",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean"
+      },
+      "lineage": "collected:fernau-rystsov-2026-shortest-reset-prefix:s6",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "fernau-rystsov-2026-shortest-reset-prefix",
+      "scope": "in_scope",
+      "statement": "For the two-tape product, either shortest reset can be used first on its\nown tape with optimal total length $\\max(r,s)$. For the sequential product\nover disjoint alphabets either order is optimal at $r+s$.\nFor union on a common state set with disjoint alphabets and $r,s\\ge2$,\nthe possible thresholds are exactly $2,\\ldots,\\min(r,s)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Sharp costs for the shortest reset prefix question of Fernau and Rystsov",
+      "toolchain": null,
+      "version": 2,
+      "work": "fernau-rystsov-2026-shortest-reset-prefix"
+    }
+  ]
+}

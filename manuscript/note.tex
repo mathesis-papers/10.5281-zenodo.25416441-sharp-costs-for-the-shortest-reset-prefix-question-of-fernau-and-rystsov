@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp costs for the shortest reset prefix question of Fernau and Rystsov},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Product automata; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp costs for the shortest reset prefix question\\of Fernau and Rystsov}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the shortest reset prefix question of Fernau and Rystsov
+\cite[\S7, p.~19, fourth bullet, arXiv:2611.09136v1]{FR} negatively
+by exhibiting a product whose unique shortest reset begins with neither
+factor's shortest reset. Extending their threshold result
+\cite[Proposition~24, p.~10]{FR}, we characterize both optimal completion
+costs jointly over a binary alphabet. For factor thresholds $r,s$ the
+better order can lose exactly $\max\{0,\min(r,s)-1\}$ letters in the worst
+case. The same costs occur for homing in reduced Mealy machines.
+\end{abstract}
+
+\section{A product that defeats both orders}
+
+Fernau and Rystsov \cite[p.~19]{FR} ask
+\lq\lq Can we always rely on first synchronizing $A_1$ optimally (possibly we
+have to pick a \lq most suitable\rq{} shortest synchronizing word for $A_1$)
+and then solving a \lq subset synchronization\rq{} problem for $A_2$?\rq\rq{}
+This always produces a reset, yet even the better order can miss every
+shortest one. Theorem~\ref{main} gives the exact range of both costs.
+
+As in \cite[\S2, p.~3]{FR}, the automata have total transitions on finite
+nonempty state sets $Q_i$ over a common finite nonempty alphabet $\Sigma$.
+Write $Sw$ for the image of a set $S$ under a word $w$, read left to right.
+A reset of $S$ makes $Sw$ a singleton. We allow the empty word and assume
+both automata admit resets of their full state sets. Their minimum reset
+lengths are $r,s$, and the direct product has minimum reset length $m$.
+Its image is $(Q_1w)\times(Q_2w)$, so it resets exactly when both factors
+do \cite[Lemma~5, p.~5]{FR}. After a reset $u$ of $A_1$, a suffix $v$
+completes a product reset exactly when it resets $Q_2u$. Thus a shortest
+product reset beginning with $u$ already has a shortest such suffix.
+
+Take $\Sigma=\{a,b\}$. The tuples list the images of states numbered from zero.
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+ & a & b\\ \midrule
+ A_1 &(0,0,1)&(1,2,0)\\
+ A_2 &(1,1,2,0)&(0,2,3,0)\\ \bottomrule
+\end{array}
+\]
+In $A_1$ the letter $b$ permutes all states and $a$ has image $\{0,1\}$,
+so $aa$ is its unique shortest reset. Here are the images in $A_2$ after
+three letters, with $12$ denoting $\{1,2\}$ and likewise elsewhere.
+\[
+\begin{array}{c|cccccccc}
+w&aaa&aab&aba&abb&baa&bab&bba&bbb\\ \hline
+Q_2w&12&23&012&03&12&023&01&0
+\end{array}
+\]
+Thus $bbb$ is its unique shortest reset, since any shorter reset would
+have at least two extensions of length three. Only $01$ merges under $a$
+and only $03$ under $b$ among the nonsingleton entries. The four-letter
+resets of $A_2$ are $bbaa,abbb,bbba,bbbb$. Only $bbaa$ resets $A_1$,
+since the others contain at most one $a$. The only three-letter candidate $bbb$ fails in $A_1$, so $m=4$. Neither $aa$ nor
+$bbb$ is a prefix of $bbaa$, so both orders need five letters, attained
+by $aabbb$ and $bbbaa$.
+
+\newpage
+\section{All possible costs of a shortest prefix}
+
+Let $x$ be the minimum length of a product reset whose first $r$ letters
+reset $A_1$. Define $y$ by interchanging the factors, using the first $s$
+letters for $A_2$. Both minima allow every choice among tied shortest resets.
+Projection and concatenation give the bounds on $m$
+\cite[Lemma~6 and Proposition~7, pp.~5--6]{FR}, already implicit in Roman \cite[\S5, pp.~42--43, Lemmas~1--2]{R}. These arguments
+leave just two endpoint restrictions on the possible costs.
+
+\begin{theorem}\label{main}
+A quintuple $(r,s,m,x,y)$ of nonnegative integers occurs if and only if
+\[
+ \max(r,s)\le m,\qquad m\le x,y\le r+s,\qquad
+ m=r\ \Longrightarrow\ x=m,\qquad m=s\ \Longrightarrow\ y=m.
+\]
+Every such quintuple occurs over a binary alphabet.
+\end{theorem}
+
+\begin{proof}
+Every product reset resets each factor. Concatenating shortest resets in
+either order gives a product reset of length $r+s$ with the required prefix.
+If $m=r$, an optimal product word is itself a shortest reset of $A_1$,
+so $x=m$. The same argument gives the implication for $y$.
+
+For the converse we prescribe reset languages. For a finite nonempty set
+$F$ of words, let $L(F)$ consist of all words containing some member of
+$F$ as a contiguous block. This is a regular two-sided ideal. We use the
+ideal realization of Maslennikova \cite[Lemma~1, p.~2]{M}. Here is a
+direct description. Use as states the distinct sets
+\[
+ D_u=\{v\in\Sigma^*:uv\in L(F)\},\qquad u\in\Sigma^*,
+\]
+with transitions $D_u\cdot c=D_{uc}$ for letters $c$. These are well defined
+since $v\in D_{uc}$ exactly when $cv\in D_u$. If $u$ already contains a
+pattern then $D_u=\Sigma^*$, a fixed state. Otherwise membership of $uv$
+depends only on $v$ and the last at most $\max_{f\in F}|f|$ letters of $u$,
+so there are finitely many states. Every $w\in L(F)$ sends all states to
+$\Sigma^*$. Conversely a reset $w$ must send $D_{\varepsilon}$ there, so $w$
+contains a pattern. When $F$ contains the empty word this gives one state.
+
+Over $\{a,b\}$ give both automata the common patterns
+\[
+ P=a^r b^{x-r},\qquad R=b^s a^{y-s}.
+\]
+If $m>\max(r,s)$ also give both the pattern $W=ab^{m-1}$.
+Give $A_1$ the additional pattern $a^r$ and $A_2$ the additional pattern
+$b^s$. The shortest of the designated common patterns has length $m$. Indeed, when $W$ is absent
+one of $x,y$ equals $m$. The factor thresholds are $r,s$. A product
+reset avoiding all common patterns must contain both $a^r$ and $b^s$,
+so its length is at least $r+s$ (also if a run is empty). Hence the product threshold is $m$.
+
+Avoiding all common patterns therefore cannot improve either cost.
+The word $P$ attains length $x$ with the required first prefix. If $m=r$
+this suffices. Otherwise the only shortest first reset is $a^r$.
+In any product reset starting with $a^r$, an occurrence of $P$ costs
+at least $x$ letters in total. An occurrence of $R$ requires at least
+$r+s$ letters since it contains $b^s$. Finally $W$, if present, overlaps
+the prefix by at most one letter, so the total length is at least
+$r+m-1\ge r+s$. This proves the minimum is $x$.
+
+For $m>s$ the only shortest second reset is $b^s$. Now $R$ gives length
+$y$, $P$ requires at least $s+r$ letters, and $W$ starts with $a$ so
+requires at least $s+m$. For $m=s$ the endpoint implication applies.
+This proves the second minimum as well.
+\end{proof}
+
+\newpage
+\section{Sharp loss and related questions}
+
+\begin{corollary}
+For fixed $r,s$ the largest possible excess of the better order over the
+optimum is $\max\{0,\min(r,s)-1\}$.
+\end{corollary}
+\begin{proof}
+If $m=\max(r,s)$ one order is optimal. Otherwise $m\ge\max(r,s)+1$
+and $\min(x,y)\le r+s$. When $\min(r,s)\ge1$, take
+$m=\max(r,s)+1$ and $x=y=r+s$ in Theorem~\ref{main}. If either threshold
+is zero, $m=r+s$ is forced.
+\end{proof}
+For $r=s=n\ge1$ the extremal choice gives ratio $2n/(n+1)$.
+Thus the universal bound $2$ from $r+s\le 2m$ is sharp as a supremum
+for $m>0$.
+
+\begin{corollary}[Endpoints and intermediate values]
+For fixed $r,s$, every integer from $\max(r,s)$ to $r+s$ occurs as $m$.
+For a given pair, the lower endpoint occurs exactly when some shortest
+reset of a factor of larger threshold resets both (choose either in a tie).
+For $r,s>0$, the upper endpoint occurs exactly when no two minimal reset
+blocks, one per factor, can overlap consistently in fewer than $r+s$
+positions. A minimal block has no proper contiguous reset subword, and
+overlap allows containment.
+\end{corollary}
+\begin{proof}
+Set $x=y=m$ in Theorem~\ref{main}. This recovers the interval in
+\cite[Proposition~24, p.~10]{FR}, stated there even for partially ordered
+automata and asked about again in the second bullet on p.~19.
+The lower test follows by projection. For the upper test a shorter product
+reset contains a minimal block for each factor by successive shortening.
+Their lengths sum to at least $r+s$, forcing overlap. Conversely the union
+of matching blocks resets both, since adding letters on either side
+preserves a reset. Only blocks shorter than $r+s$ need be examined.
+If a threshold vanishes, the endpoints coincide.
+\end{proof}
+
+\begin{corollary}[Restrictions on the factors]
+Every quintuple of Theorem~\ref{main} occurs with strongly connected binary
+factors. It also occurs with commutative, partially ordered factors over
+three letters.
+\end{corollary}
+\begin{proof}
+Discard patterns containing a strictly shorter pattern from the same set.
+For positive thresholds the remaining patterns form finite sets of nonempty
+words, no one a factor of another. By Gusev, Maslennikova and Pribavkina
+\cite[Theorem~3, p.~7]{G}, each resulting ideal is the reset language of
+a strongly connected automaton. A zero threshold needs just one state.
+The five minima depend only on the two languages.
+
+For the second assertion, use the same patterns, replacing $W$ when present
+by $c^m$ for a third letter $c$. Require the letter counts of a pattern in
+any order. These ideals are regular since counts can be capped at the
+largest requirement per letter. The same quotient construction works.
+Letters commute, and each transition enlarges the set of accepted
+continuations by inclusion, so all cycles are loops. The lower bounds
+on lengths are unchanged. Without a common pattern's counts one needs
+$r$ copies of $a$ and $s$ of $b$. After $a^r$, meeting the counts of $R$
+still requires $s$ copies of $b$, and meeting those of $c^m$ requires $m$
+more letters. The argument after $b^s$ is symmetric. The same words attain
+the bounds, using $c^m$ in place of $W$.
+\end{proof}
+In particular the minimum in \cite[Remark~32, p.~13]{FR} equals $m$.
+Taking coordinatewise maxima of two reset count vectors gives a common
+reset in the commutative case, and one can take the same optimal product
+word twice. Restricting both vectors to shortest resets can cost $2n$
+instead of $n+1$ when $r=s=n>1$, $m=n+1$ and $x=y=2n$, since the
+unique shortest resets in the construction are $a^n,b^n$.
+
+\newpage
+\section{Homing and the other operations}
+
+\begin{corollary}[Homing]
+For finite deterministic complete Mealy machines with finite homing
+thresholds and paired outputs, the same five conditions, endpoint tests
+and sharp loss hold with homing in place of resetting. Every admissible
+quintuple occurs with reduced machines over binary inputs and outputs.
+\end{corollary}
+\begin{proof}
+A Mealy machine emits a letter at each transition. An input is homing
+if equal output sequences imply equal final states. A product input is
+homing exactly when it is homing in each coordinate (fix the other
+initial state for necessity). Equal full outputs agree on every block,
+so a homing block remains homing under arbitrary extensions on both sides.
+Thus the necessity and endpoint arguments apply, as in the setting of
+\cite[Proposition~44, p.~18]{FR}.
+
+Use the binary quotient machines from Theorem~\ref{main}. Emit $1$ upon
+entering the absorbing state $\Sigma^*$ from outside, and $0$ otherwise.
+Every reset is homing. For a word outside the ideal, the initial quotient
+$D_{\varepsilon}$ and the absorbing state emit only zeros and finish apart.
+Thus the homing language is exactly the ideal. The machine is reduced,
+meaning each pair of distinct states can be distinguished by outputs.
+For two distinct nonabsorbing quotients a word in their symmetric difference
+causes exactly one run to emit a $1$. Any pattern distinguishes a
+nonabsorbing quotient from the absorbing state. This includes the one-state
+case vacuously and proves attainment.
+\end{proof}
+
+\begin{corollary}[Other operations]
+For the two-tape product, either shortest reset can be used first on its
+own tape with optimal total length $\max(r,s)$. For the sequential product
+over disjoint alphabets either order is optimal at $r+s$.
+For union on a common state set with disjoint alphabets and $r,s\ge2$,
+the possible thresholds are exactly $2,\ldots,\min(r,s)$.
+\end{corollary}
+\begin{proof}
+Run shortest words in parallel and pad the shorter at the end, or concatenate
+on separate alphabets. Projection proves optimality
+\cite[Propositions~12 and 15, p.~7]{FR}. The same argument applies to
+homing with the output conventions of \cite[Propositions~45--46, p.~19]{FR}.
+In a union each letter belongs to one factor, so none resets in one step,
+and either shortest reset suffices \cite[Proposition~16, p.~8]{FR}.
+For a prescribed $t$ in the interval use triples of counters ranging from
+zero to $t,r,s$ respectively. Both letters decrease the first counter by one
+down to zero. Letter $a$ likewise decreases the second and clears the third,
+and $b$ decreases the third and clears the second. The unary factors have
+thresholds $r,s$. Any mixed word of length $t$ clears all three counters,
+and the first counter requires $t$ letters. If either threshold is one the
+union has threshold one, and a singleton gives all thresholds zero.
+\end{proof}
+
+\newpage
+\section{Comparison and verification}
+
+The two pattern automata drawn by Gusev, Maslennikova and Pribavkina
+\cite[Figures~6--7, p.~9]{G} give a useful comparison. Their patterns are
+$u=abaab$ and $v=babab$. Taking their direct product, we obtain a failure
+in just one order. Indeed the longest suffix of $u$ that is a prefix of
+$v$ is $b$, whereas the longest suffix of $v$ that is a prefix of $u$ is
+$ab$. As the two words have equal length and are distinct, a shortest
+word containing both is obtained by maximizing one of these overlaps.
+Thus the two prefix costs are $9$ and $8$, and the product threshold is
+$8$. This comparison uses the two automata separately from the construction
+for which they were drawn. In Section~1 even the better order loses a letter.
+
+\paragraph{Formal scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/3082d5c8b569198f53df01cbda59d1ec76735cf2/D5/S0/Automata/FernauRystsovShortestResetPrefix.lean}{Lean proof for shortest prefixes},
+\texttt{result} refutes the universal assertion for the first factor using
+the example in Section~1. In the
+\href{https://github.com/the-omega-institute/trureturing/blob/a08fce83f05750b5ec9a34606cfe3fc31e6fafbf/D5/S0/Automata/FernauRystsovIntermediateReset.lean}{Lean proof for intermediate thresholds},
+\texttt{result} realizes every admissible $(r,s,m)$ on $r+1,s+1$ states
+by a separate binary construction. The joint costs and corollaries have written proofs.
+The accompanying program checks the example and bounded instances of
+the pattern construction.
+
+\begin{thebibliography}{9}
+\bibitem{FR} H. Fernau and I. Rystsov,
+\emph{Shortest Synchronizing Words on Product Automata} (2026).
+\href{https://arxiv.org/abs/2611.09136v1}{arXiv:2611.09136v1}.
+\bibitem{M} M. I. Maslennikova,
+\emph{Reset Complexity of Ideal Languages} (2014).
+\href{https://arxiv.org/abs/1404.2816v1}{arXiv:1404.2816v1}.
+\bibitem{G} V. V. Gusev, M. I. Maslennikova and E. V. Pribavkina,
+\emph{Finitely generated ideal languages and synchronizing automata} (2013).
+\href{https://arxiv.org/abs/1305.0336v1}{arXiv:1305.0336v1}.
+\bibitem{R} A. Roman,
+\href{https://ruj.uj.edu.pl/server/api/core/bitstreams/7d9e5ffb-a8b8-45d3-9436-cf22c2eb8efc/content}{\emph{Two Simple Methods for Obtaining New Classes of Automata Fulfilling
+\v{C}ern\'y Conjecture}}, Schedae Informaticae 16 (2007), \S5.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
