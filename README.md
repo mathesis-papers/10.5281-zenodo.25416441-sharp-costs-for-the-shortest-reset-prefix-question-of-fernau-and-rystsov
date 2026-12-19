@@ -5,13 +5,15 @@
 We answer the shortest reset prefix question of Fernau and Rystsov (arXiv:2611.09136v1, §7, p. 19, fourth bullet) negatively by exhibiting a product whose unique shortest reset begins with neither factor’s shortest reset. Extending their threshold result (Proposition 24, p. 10), we characterize both optimal completion costs jointly over a binary alphabet. For factor thresholds r,s the better order can lose exactly max{0,min(r,s)−1} letters in the worst case. The same costs occur for homing in reduced Mealy machines.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25416442](https://doi.org/10.5281/zenodo.25416442)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25416441](https://doi.org/10.5281/zenodo.25416441)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [fernau-rystsov-2026-shortest-reset-prefix](https://mathesis-omega-research.apps.chrono-ai.fun/papers/fernau-rystsov-2026-shortest-reset-prefix?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Sharp costs for the shortest reset prefix question of Fernau and Rystsov. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/fernau-rystsov-2026-shortest-reset-prefix?version=2
+Haobo Ma, Wenlin Zhang (2026). Sharp costs for the shortest reset prefix question of Fernau and Rystsov. Mathesis, version 2. https://doi.org/10.5281/zenodo.25416442
 
 ## Statement progress
 
